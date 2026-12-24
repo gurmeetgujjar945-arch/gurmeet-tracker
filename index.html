@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14532d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+
+<title>Gurmeet – Site Visit & Travel Tracker</title>
+<style>
+:root{--green:#166534;--light:#f0fdf4;--ink:#17211b;--muted:#647067;--line:#dce5de}
+*{box-sizing:border-box}body{margin:0;background:#f5f7f5;color:var(--ink);font:16px system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{background:var(--green);color:white;padding:22px 16px 18px}header h1{font-size:21px;margin:0 0 5px}header p{margin:0;color:#dcfce7;font-size:13px}
+main{max-width:760px;margin:auto;padding:14px}.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:14px}.tab{border:1px solid var(--line);background:white;padding:10px 13px;border-radius:12px;white-space:nowrap;font-weight:650;color:var(--ink)}.tab.active{background:var(--green);color:white;border-color:var(--green)}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:13px;box-shadow:0 2px 8px #10201008}
+h2{font-size:18px;margin:0 0 13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin-bottom:12px}label{display:block;font-size:13px;font-weight:650;margin-bottom:6px}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5ce;border-radius:10px;background:white;font:inherit;color:var(--ink)}input[type=file]{padding:8px;font-size:13px}button{border:0;border-radius:11px;padding:12px 15px;font:inherit;font-weight:700;background:var(--green);color:white;cursor:pointer}.secondary{background:#e8f3eb;color:#14532d}.danger{background:#fee2e2;color:#991b1b}.wide{width:100%}.hint{font-size:12px;color:var(--muted);margin-top:5px}.result{background:var(--light);border:1px solid #bbf7d0;border-radius:13px;padding:13px;margin:12px 0}.result strong{font-size:25px;color:var(--green)}.hidden{display:none!important}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#f8faf8;border:1px solid var(--line);padding:12px;border-radius:12px}.stat small{display:block;color:var(--muted)}.stat b{font-size:20px}.entry{border-top:1px solid var(--line);padding:12px 0}.entry:first-child{border-top:0}.entrytop{display:flex;justify-content:space-between;gap:8px;align-items:start}.pill{font-size:11px;background:#e8f3eb;color:#14532d;padding:4px 8px;border-radius:20px}.muted{color:var(--muted);font-size:13px}.photo{max-width:100px;max-height:80px;object-fit:cover;border-radius:8px;margin:8px 6px 0 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}.notice{font-size:12px;color:#526057;line-height:1.5}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.tabs{margin-right:-14px}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><h1>Gurmeet – Site Visit & Travel Tracker</h1><p>साइट विजिट • बाइक किलोमीटर • यात्रा खर्च</p></header>
+<main>
+<div class="tabs">
+<button class="tab active" data-tab="bike">🏍️ बाइक एंट्री</button>
+<button class="tab" data-tab="other">🚌 अन्य यात्रा</button>
+<button class="tab" data-tab="report">📊 रिपोर्ट</button>
+</div>
+
+<section id="bike" class="panel">
+<div class="card">
+<h2>बाइक से साइट विजिट</h2>
+<form id="bikeForm">
+<div class="grid">
+<div class="field"><label>तारीख</label><input id="bdate" type="date" required></div>
+<div class="field"><label>साइट का नाम</label><input id="bsite" placeholder="जैसे PG 446 / Honeywell" required></div>
+<div class="field"><label>सुबह की मीटर रीडिंग (KM)</label><input id="start" type="number" min="0" step="0.1" placeholder="जैसे 25450" required></div>
+<div class="field"><label>शाम की मीटर रीडिंग (KM)</label><input id="end" type="number" min="0" step="0.1" placeholder="जैसे 25525" required></div>
+<div class="field"><label>सुबह मीटर फोटो</label><input id="startPhoto" type="file" accept="image/*" capture="environment"></div>
+<div class="field"><label>शाम मीटर फोटो</label><input id="endPhoto" type="file" accept="image/*" capture="environment"></div>
+<div class="field"><label>साथ जाने वाले व्यक्ति का नाम (वैकल्पिक)</label><input id="bperson" placeholder="नाम"></div>
+<div class="field"><label>नोट (वैकल्पिक)</label><input id="bnote" placeholder="कोई अतिरिक्त जानकारी"></div>
+</div>
+<div class="result"><div class="muted">कुल किलोमीटर × ₹2.50 प्रति KM</div><strong id="bikeAmount">₹0.00</strong><div id="bikeCalc" class="hint">रीडिंग भरने पर पेमेंट अपने आप निकलेगा।</div></div>
+<button class="wide" type="submit">बाइक एंट्री सेव करें</button>
+</form>
+</div>
+</section>
+
+<section id="other" class="panel hidden">
+<div class="card">
+<h2>बिना बाइक / अन्य यात्रा</h2>
+<form id="otherForm">
+<div class="grid">
+<div class="field"><label>तारीख</label><input id="odate" type="date" required></div>
+<div class="field"><label>साइट का नाम</label><input id="osite" placeholder="साइट का नाम" required></div>
+<div class="field"><label>यात्रा का साधन</label><select id="mode"><option>बस</option><option>ऑटो</option><option>कैब / टैक्सी</option><option>ट्रेन</option><option>कंपनी वाहन</option><option>अन्य</option></select></div>
+<div class="field"><label>साथ जाने वाले व्यक्ति का नाम</label><input id="operson" placeholder="नाम"></div>
+<div class="field"><label>जाने का खर्च (₹)</label><input id="outCost" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label>आने का खर्च (₹)</label><input id="returnCost" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label>बिल / टिकट फोटो (वैकल्पिक)</label><input id="receipt" type="file" accept="image/*" capture="environment"></div>
+<div class="field"><label>नोट (वैकल्पिक)</label><input id="onote" placeholder="विवरण"></div>
+</div>
+<div class="result"><div class="muted">कुल यात्रा खर्च</div><strong id="otherAmount">₹0.00</strong></div>
+<button class="wide" type="submit">यात्रा खर्च सेव करें</button>
+</form>
+</div>
+</section>
+
+<section id="report" class="panel hidden">
+<div class="card">
+<h2>महीने की रिपोर्ट</h2>
+<div class="field"><label>महीना चुनें</label><input id="month" type="month"></div>
+<div class="stats">
+<div class="stat"><small>बाइक से कुल KM</small><b id="totalKm">0</b></div>
+<div class="stat"><small>बाइक पेमेंट</small><b id="bikePay">₹0</b></div>
+<div class="stat"><small>अन्य यात्रा खर्च</small><b id="otherPay">₹0</b></div>
+<div class="stat"><small>कुल रिकॉर्ड</small><b id="totalEntries">0</b></div>
+</div>
+<div class="result"><div class="muted">कुल दर्ज यात्रा / पेमेंट</div><strong id="grandTotal">₹0.00</strong></div>
+<div class="actions"><button id="export" type="button">Excel/CSV डाउनलोड</button><button id="print" class="secondary" type="button">रिपोर्ट प्रिंट</button></div>
+</div>
+<div class="card"><h2>सेव किए गए रिकॉर्ड</h2><div id="entries"><p class="muted">अभी कोई रिकॉर्ड नहीं है।</p></div></div>
+<div class="card"><h2>डेटा बैकअप</h2><p class="notice">यह शुरुआती ऐप आपके इसी मोबाइल के ब्राउज़र में रिकॉर्ड सेव करती है। ब्राउज़र का डेटा साफ करने या फोन बदलने पर रिकॉर्ड मिट सकते हैं। समय-समय पर CSV डाउनलोड करके सुरक्षित रखें। फोटो भी इसी डिवाइस में सेव होती हैं।</p><button id="clear" class="danger wide" type="button">सभी रिकॉर्ड मिटाएँ</button></div>
+</section>
+<p class="notice">रेट अभी ₹2.50 प्रति KM रखा गया है। बाइक पेमेंट = शाम की रीडिंग − सुबह की रीडिंग × ₹2.50। यह ऐप लोकल रूप से काम करती है; डेटा अपने आप कंपनी या क्लाउड पर शेयर नहीं होता।</p>
+</main>
+<script>
+const RATE=2.5, KEY='gurmeet_site_tracker_v1';
+let records=[];try{records=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){records=[]}
+const $=id=>document.getElementById(id), money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const today=new Date(), iso=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+$('bdate').value=iso;$('odate').value=iso;$('month').value=iso.slice(0,7);
+function save(){localStorage.setItem(KEY,JSON.stringify(records));render()}
+function readPhoto(input){return new Promise(resolve=>{const f=input.files&&input.files[0];if(!f)return resolve('');const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>resolve('');r.readAsDataURL(f)})}
+function calcBike(){const s=Number($('start').value),e=Number($('end').value),valid=$('start').value!==''&&$('end').value!==''&&e>=s,km=valid?e-s:0;$('bikeAmount').textContent=money(km*RATE);$('bikeCalc').textContent=valid?`${km.toLocaleString('en-IN')} KM × ₹${RATE.toFixed(2)} = ${money(km*RATE)}`:($('end').value!==''&&$('start').value!==''?'शाम की रीडिंग सुबह से कम नहीं हो सकती।':'रीडिंग भरने पर पेमेंट अपने आप निकलेगा।')}
+['start','end'].forEach(id=>$(id).addEventListener('input',calcBike));
+function calcOther(){$('otherAmount').textContent=money(Number($('outCost').value)+Number($('returnCost').value))}
+['outCost','returnCost'].forEach(id=>$(id).addEventListener('input',calcOther));
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('hidden',p.id!==btn.dataset.tab));if(btn.dataset.tab==='report')render()}));
+$('bikeForm').addEventListener('submit',async e=>{e.preventDefault();const s=Number($('start').value),end=Number($('end').value);if(end<s){alert('शाम की रीडिंग सुबह की रीडिंग से कम नहीं हो सकती।');return}const km=end-s;records.unshift({id:Date.now(),type:'बाइक',date:$('bdate').value,site:$('bsite').value.trim(),start:s,end,km,rate:RATE,amount:km*RATE,person:$('bperson').value,note:$('bnote').value,startPhoto:await readPhoto($('startPhoto')),endPhoto:await readPhoto($('endPhoto'))});save();e.target.reset();$('bdate').value=iso;calcBike();alert('बाइक रिकॉर्ड सेव हो गया।')});
+$('otherForm').addEventListener('submit',async e=>{e.preventDefault();const out=Number($('outCost').value),back=Number($('returnCost').value);records.unshift({id:Date.now(),type:'अन्य यात्रा',date:$('odate').value,site:$('osite').value.trim(),mode:$('mode').value,out,back,amount:out+back,person:$('operson').value,note:$('onote').value,receipt:await readPhoto($('receipt'))});save();e.target.reset();$('odate').value=iso;$('outCost').value=0;$('returnCost').value=0;calcOther();alert('यात्रा खर्च सेव हो गया।')});
+function render(){const m=$('month').value||iso.slice(0,7),arr=records.filter(r=>(r.date||'').slice(0,7)===m),b=arr.filter(r=>r.type==='बाइक'),o=arr.filter(r=>r.type!=='बाइक'),km=b.reduce((a,r)=>a+r.km,0),bp=b.reduce((a,r)=>a+r.amount,0),op=o.reduce((a,r)=>a+r.amount,0);$('totalKm').textContent=km.toLocaleString('en-IN');$('bikePay').textContent=money(bp);$('otherPay').textContent=money(op);$('totalEntries').textContent=arr.length;$('grandTotal').textContent=money(bp+op);$('entries').innerHTML=arr.length?arr.map(r=>`<div class="entry"><div class="entrytop"><div><b>${esc(r.site)}</b><div class="muted">${esc(r.date)} • ${esc(r.type)}${r.mode?' • '+esc(r.mode):''}</div></div><span class="pill">${money(r.amount)}</span></div><div class="muted">${r.type==='बाइक'?`मीटर: ${r.start} → ${r.end} | ${r.km} KM × ₹${r.rate}/KM`:`जाना: ${money(r.out)} | आना: ${money(r.back)}`}${r.person?' | साथ: '+esc(r.person):''}${r.note?' | '+esc(r.note):''}</div><div>${r.startPhoto?`<img class="photo" src="${r.startPhoto}" alt="सुबह मीटर फोटो">`:''}${r.endPhoto?`<img class="photo" src="${r.endPhoto}" alt="शाम मीटर फोटो">`:''}${r.receipt?`<img class="photo" src="${r.receipt}" alt="टिकट या बिल">`:''}</div><div style="margin-top:8px"><button class="danger" style="padding:7px 10px;font-size:12px" onclick="del(${r.id})">यह रिकॉर्ड हटाएँ</button></div></div>`).join(''):'<p class="muted">इस महीने कोई रिकॉर्ड नहीं है।</p>'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+window.del=id=>{if(confirm('क्या यह रिकॉर्ड हटाना है?')){records=records.filter(r=>r.id!==id);save()}}
+$('month').addEventListener('change',render);
+$('export').addEventListener('click',()=>{const m=$('month').value||iso.slice(0,7),arr=records.filter(r=>(r.date||'').slice(0,7)===m),rows=[['तारीख','प्रकार','साइट','साधन','सुबह रीडिंग','शाम रीडिंग','किलोमीटर','रेट/KM','जाने का खर्च','आने का खर्च','कुल अमाउंट','साथ जाने वाला','नोट'],...arr.map(r=>[r.date,r.type,r.site,r.mode||'',r.start??'',r.end??'',r.km??'',r.rate??'',r.out??'',r.back??'',r.amount,r.person||'',r.note||''])];const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='Gurmeet_Travel_Report_'+m+'.csv';a.click();URL.revokeObjectURL(a.href)});
+$('print').addEventListener('click',()=>window.print());
+$('clear').addEventListener('click',()=>{if(confirm('सभी रिकॉर्ड हमेशा के लिए हट जाएँगे। क्या आप निश्चित हैं?')){records=[];save()}});
+calcBike();calcOther();render();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+
+</body></html>
